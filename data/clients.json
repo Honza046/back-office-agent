@@ -1,0 +1,52 @@
+[
+    {
+      "id": "c1",
+      "name": "Martin Novák",
+      "email": "martin.novak@example.com",
+      "phone": "+420 777 111 222",
+      "type": "Kupující",
+      "preferences": "Investiční byty 1+kk nebo 2+kk v Brně, rozpočet do 4 500 000 Kč. Zajištěná hypotéka.",
+      "status": "Aktivní",
+      "source": "Facebook Ads"
+    },
+    {
+      "id": "c2",
+      "name": "Karel Dvořák",
+      "email": "dvorak.k@firma.cz",
+      "phone": "+420 603 333 444",
+      "type": "Kupující - Investor",
+      "preferences": "Rodinné domy kolem Prahy k rekonstrukci nebo mírně pod cenou. Rozpočet do 15 000 000 Kč. Platí hotově (rychlé jednání).",
+      "status": "VIP",
+      "source": "Osobní doporučení"
+    },
+    {
+      "id": "c3",
+      "name": "Elena Procházková",
+      "email": "elena.p@seznam.cz",
+      "phone": "+420 732 555 666",
+      "type": "Kupující",
+      "preferences": "Luxusní domy nebo vily s bazénem. Jižní Morava nebo Vysočina. Rozpočet neomezen.",
+      "status": "Horký lead",
+      "source": "Webový formulář"
+    },
+    {
+      "id": "c4",
+      "name": "Jan Krátký",
+      "email": "kratky.honza@gmail.com",
+      "phone": "+420 774 999 888",
+      "type": "Prodávající",
+      "preferences": "Vlastní byt 2+kk v Brně (Líšeň). Zatím si ho zkouší prodat sám přes Sreality za 4.2M.",
+      "status": "Nerozhodnutý",
+      "source": "Cold Call"
+    },
+    {
+      "id": "c5",
+      "name": "Stavocentrum a.s.",
+      "email": "akvizice@stavocentrum.cz",
+      "phone": "+420 800 123 456",
+      "type": "Kupující - Developer",
+      "preferences": "Stavební pozemky nad 500 m2. Plzeň a okolí.",
+      "status": "Aktivní",
+      "source": "LinkedIn"
+    }
+  ]

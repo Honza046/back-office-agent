@@ -1,0 +1,50 @@
+[
+    {
+      "id": "p1",
+      "title": "Byt 3+kk s terasou",
+      "address": "Luční 15, Brno-střed",
+      "price": "7 200 000 Kč",
+      "area": "85 m2",
+      "type": "Byt",
+      "status": "V nabídce (45 dní)",
+      "owner": "Petr Malý",
+      "description": "Prostorný byt v novostavbě s velkou terasou. Prodeje se mírně zasekly kvůli vyšší ceně, zvažujeme slevu.",
+      "url": "https://premium-reality.cz/lucni-15"
+    },
+    {
+      "id": "p2",
+      "title": "Moderní Vila s bazénem",
+      "address": "Podhůří 22, Čeladná",
+      "price": "15 500 000 Kč",
+      "area": "250 m2",
+      "type": "Dům",
+      "status": "Před rezervací",
+      "owner": "Firma ABC s.r.o.",
+      "description": "Luxusní vila s vnitřním bazénem a chytrou domácností. Ideální pro náročné klienty.",
+      "url": "https://premium-reality.cz/vila-podhuri"
+    },
+    {
+      "id": "p3",
+      "title": "Stavební pozemek pro RD",
+      "address": "Zahradní, Plzeň-jih",
+      "price": "3 500 000 Kč",
+      "area": "800 m2",
+      "type": "Pozemek",
+      "status": "Novinka",
+      "owner": "Město Plzeň",
+      "description": "Rovinatý pozemek se všemi sítěmi na hranici. Skvělá příležitost pro developery.",
+      "url": "https://premium-reality.cz/pozemek-plzen"
+    },
+    {
+      "id": "p4",
+      "title": "Komerční prostor",
+      "address": "Nádražní 10, Praha 5 - Anděl",
+      "price": "85 000 Kč / měs.",
+      "area": "120 m2",
+      "type": "Pronájem",
+      "status": "Novinka",
+      "owner": "InvestReal a.s.",
+      "description": "Zkolaudováno pro gastro. Výborná dostupnost a obrovská průchodnost lidí.",
+      "url": "https://premium-reality.cz/andel-gastro"
+    }
+  ]

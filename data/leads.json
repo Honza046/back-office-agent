@@ -1,0 +1,20 @@
+[
+    {
+      "id": "lead_1",
+      "source": "Sreality",
+      "type": "Soukromá inzerce",
+      "title": "Byt 2+kk, Brno - Líšeň",
+      "price": "4 200 000 Kč",
+      "reason": "Podhodnoceno o 15 % oproti trhu.",
+      "owner": "Jan Krátký"
+    },
+    {
+      "id": "lead_2",
+      "source": "Bezrealitky",
+      "type": "Novinka",
+      "title": "RD 4+1, Vyškov",
+      "price": "8 900 000 Kč",
+      "reason": "Majitel spěchá na prodej, vhodné pro investora.",
+      "owner": "Marie Svobodová"
+    }
+  ]

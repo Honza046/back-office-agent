@@ -24,3 +24,36 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* Brutální síla na schování Next.js dev indikátoru */
+nextjs-portal {
+  display: none !important;
+}
+/* Magie pro čistý tisk PDF karty nemovitosti */
+@media print {
+  /* Skryje úplně všechno na stránce */
+  body * {
+    visibility: hidden;
+  }
+  
+  /* Ukáže POUZE element s id 'printable-property-card' a jeho obsah */
+  #printable-property-card, #printable-property-card * {
+    visibility: visible;
+  }
+  
+  /* Umístí kartu doprostřed tiskové stránky */
+  #printable-property-card {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    /* Odstraníme stíny a rámečky pro čistý tiskový vzhled */
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  /* Schováme tiskové tlačítko na samotném PDF */
+  .no-print {
+    display: none !important;
+  }
+}

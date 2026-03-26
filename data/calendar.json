@@ -1,0 +1,7 @@
+[
+    { "day": "Pondělí", "events": ["08:30 - Porada", "10:00 - Prohlídka", "13:30 - Smlouvy", "15:00 - Prohlídka Vila", "16:30 - Call s investorem"] },
+    { "day": "Úterý", "events": ["09:00 - Focení Olomouc", "14:00 - Právník"] },
+    { "day": "Středa", "events": ["10:00 - Předání bytu", "13:00 - Oběd s klientem", "15:00 - Odhad nemovitosti v terénu"] },
+    { "day": "Čtvrtek", "events": ["Volný den / Administrativa"] },
+    { "day": "Pátek", "events": ["09:00 - Prohlídky", "14:00 - Školení RE/MAX"] }
+  ]
