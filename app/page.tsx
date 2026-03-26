@@ -389,8 +389,7 @@ export default function ChatPage() {
       
       const finalInstructions = secretPrompt 
         ? secretPrompt 
-        : `Dnes je aktuálně ${getFormattedDate(0)}. Udělej PŘESNĚ a POUZE to, o co tě uživatel žádá. Pokud tě žádá o vygenerování e-mailu, MUSÍŠ začít odpověď přesně slovem "Předmět:". Pokud tě žádá o vygenerování zprávy na WhatsApp nebo SMS, MUSÍŠ začít odpověď přesně slovem "WHATSAPP:". Tonalita pro texty: ${emailStyle.toUpperCase()}. Pokud generuješ schůzku do kalendáře (JSON), musí být datum striktně ve formátu YYYY-MM-DD vzhledem k dnešnímu datu. Ignoruj historii chatu ohledně grafů/karet – NEGENERUJ JSON s grafem nebo kartou, pokud tě o něj v této zprávě výslovně nepožádal!`;
-
+        : `Dnes je aktuálně ${getFormattedDate(0)}. Udělej PŘESNĚ a POUZE to, o co tě uživatel žádá. Pokud tě žádá o vygenerování e-mailu, MUSÍŠ začít odpověď přesně slovem "Předmět:". Pokud tě žádá o vygenerování zprávy na WhatsApp nebo SMS, MUSÍŠ začít odpověď přesně slovem "WHATSAPP:". Tonalita pro texty: ${emailStyle.toUpperCase()}. Pokud generuješ schůzku do kalendáře (JSON), musí být datum striktně ve formátu YYYY-MM-DD. Pokud generuješ JSON s daty pro graf, VŽDY použij různorodá, realistická a namixovaná čísla (např. 15, 42, 87, 12), ať nejsou všechny sloupce stejně vysoké. Ignoruj historii chatu ohledně grafů/karet – NEGENERUJ JSON s grafem nebo kartou, pokud tě o něj v této zprávě výslovně nepožádal!`;
       const strictUserMsg = {
         role: 'user',
         content: textToSend + `\n\n[TAJNÁ SYSTÉMOVÁ INSTRUKCE: ${finalInstructions}]`
@@ -497,12 +496,10 @@ export default function ChatPage() {
           <form onSubmit={handleLogin} className="space-y-4">
             <div>
               <label className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-1 block">E-mail</label>
-              <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} className="w-full p-4 bg-gray-50 border-0 rounded-2xl focus:ring-2 focus:ring-blue-500 outline-none" placeholder="agent@reality.cz" required />
-            </div>
+              <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} className="w-full p-4 bg-gray-50 text-gray-900 placeholder-gray-400 border-0 rounded-2xl focus:ring-2 focus:ring-blue-500 outline-none" placeholder="agent@reality.cz" required />            </div>
             <div>
               <label className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-1 block">Heslo</label>
-              <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} className="w-full p-4 bg-gray-50 border-0 rounded-2xl focus:ring-2 focus:ring-blue-500 outline-none" placeholder="••••••••" required />
-            </div>
+              <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} className="w-full p-4 bg-gray-50 text-gray-900 placeholder-gray-400 border-0 rounded-2xl focus:ring-2 focus:ring-blue-500 outline-none" placeholder="••••••••" required />            </div>
             <button type="submit" disabled={authLoading} className="w-full bg-blue-600 text-white font-bold py-4 rounded-2xl hover:bg-blue-700 transition-all flex items-center justify-center gap-2">
               {authLoading ? <Loader2 className="animate-spin" /> : <><Lock size={18}/> Přihlásit se</>}
             </button>
@@ -781,8 +778,7 @@ export default function ChatPage() {
                   <div className={`w-10 h-10 md:w-12 md:h-12 rounded-full flex items-center justify-center shrink-0 shadow-sm ${m.role === 'user' ? 'bg-blue-600' : 'bg-gray-800'} text-white`}>
                     {m.role === 'user' ? <User size={20} className="md:w-6 md:h-6" /> : <Bot size={20} className="md:w-6 md:h-6" />}
                   </div>
-                  <div className={`p-4 md:p-5 rounded-3xl ${m.role === 'user' ? 'bg-blue-600 text-white rounded-tr-none' : 'bg-gray-100 text-gray-800 rounded-tl-none'}`}>
-                    
+<div className={`p-4 md:p-5 rounded-3xl ${m.role === 'user' ? 'bg-blue-50 text-gray-900 border border-blue-100 rounded-tr-none' : 'bg-gray-100 text-gray-800 rounded-tl-none'}`}>                    
                     {cleanContent && cleanContent.length > 0 && (
                       <div className="text-sm md:text-base leading-relaxed break-words">
                         <ReactMarkdown components={{ p: ({node, ...props}) => <p className="mb-3 last:mb-0 whitespace-pre-wrap" {...props} />, strong: ({node, ...props}) => <strong className="font-bold text-gray-900" {...props} />, ul: ({node, ...props}) => <ul className="list-disc pl-5 mb-3 space-y-2" {...props} />, li: ({node, ...props}) => <li className="" {...props} /> }}>
@@ -875,7 +871,7 @@ export default function ChatPage() {
                         <p className="text-xs font-bold mb-2 md:mb-4 text-gray-400 uppercase tracking-wider">Vizualizace dat</p>
                         <ResponsiveContainer width="100%" height="90%">
                           <BarChart data={m.chartData}>
-                            <XAxis dataKey="name" fontSize={10} tickLine={false} axisLine={false} />
+                            <XAxis dataKey="name" tick={false} tickLine={false} axisLine={false} />
                             <YAxis fontSize={10} tickLine={false} axisLine={false} />
                             <Tooltip cursor={{fill: '#f3f4f6'}} />
                             <Bar dataKey="value" radius={[6, 6, 0, 0]} maxBarSize={60}>
@@ -896,17 +892,20 @@ export default function ChatPage() {
 
         <div className="shrink-0 w-full flex flex-col gap-2 md:gap-3">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-2">
-            <div className="flex gap-2 overflow-x-auto pb-1 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] mask-fade-right">
+          <div className="flex gap-2 overflow-x-auto pb-1 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] mask-fade-right">
               {messages.length > 0 && (
                 <>
                   <button onClick={() => sendMessage(null, "Udělej mi graf zdrojů našich klientů.")} className="text-[10px] md:text-xs font-bold bg-white border border-gray-200 text-gray-600 px-3 md:px-4 py-2 rounded-full hover:bg-blue-50 transition-all shadow-sm flex items-center gap-1.5 whitespace-nowrap"><PieChart size={14} /> Analytika</button>
                   <button onClick={() => sendMessage(null, "Kdy mám tento týden volné termíny na schůzky?")} className="text-[10px] md:text-xs font-bold bg-white border border-gray-200 text-gray-600 px-3 md:px-4 py-2 rounded-full hover:bg-emerald-50 transition-all shadow-sm flex items-center gap-1.5 whitespace-nowrap"><CalendarDays size={14} /> Termíny</button>
+                  <button onClick={() => sendMessage(null, "Připrav mi ukázkovou kartu nemovitosti k odeslání.")} className="text-[10px] md:text-xs font-bold bg-white border border-gray-200 text-gray-600 px-3 md:px-4 py-2 rounded-full hover:bg-amber-50 transition-all shadow-sm flex items-center gap-1.5 whitespace-nowrap"><Home size={14} /> Karta nemovitosti</button>
                   <button onClick={() => sendMessage(null, "Vygeneruj mi osnovu prezentace do PowerPointu (.pptx) pro pondělní poradu. Téma: Výsledky.")} className="text-[10px] md:text-xs font-bold bg-white border border-gray-200 text-gray-600 px-3 md:px-4 py-2 rounded-full hover:bg-purple-50 transition-all shadow-sm flex items-center gap-1.5 whitespace-nowrap"><Presentation size={14} /> Prezentace</button>
+                  <button onClick={() => sendMessage(null, "Vygeneruj mi report do Wordu (.docx). Shrň, co jsem dělal tento týden.")} className="text-[10px] md:text-xs font-bold bg-white border border-gray-200 text-gray-600 px-3 md:px-4 py-2 rounded-full hover:bg-blue-50 transition-all shadow-sm flex items-center gap-1.5 whitespace-nowrap"><FileText size={14} /> Report</button>
+                  <button onClick={() => sendMessage(null, "Vygeneruj návrh rezervační smlouvy ve Wordu (.docx). Byt: Luční 15, Klient: Martin Novák, Cena: 7 200 000 Kč, Poplatek: 100 000 Kč.")} className="text-[10px] md:text-xs font-bold bg-white border border-gray-200 text-gray-600 px-3 md:px-4 py-2 rounded-full hover:bg-orange-50 transition-all shadow-sm flex items-center gap-1.5 whitespace-nowrap"><FileText size={14} /> Smlouva</button>
                 </>
               )}
             </div>
             <div className="flex items-center gap-1.5 md:ml-2 self-end">
-              <span className="text-[8px] md:text-[9px] font-black uppercase tracking-[0.2em] text-gray-400 mr-1 whitespace-nowrap hidden md:inline">Tonalita e-mailu</span>
+              <span className="text-[8px] md:text-[9px] font-black uppercase tracking-[0.2em] text-gray-400 mr-1 whitespace-nowrap hidden md:inline">Tón e-mailu</span>
               <div className="flex bg-gray-100 p-1 rounded-xl gap-1 shadow-inner">
                 {['formální', 'přátelský'].map((style) => (
                   <button key={style} onClick={() => setEmailStyle(style)} className={`px-2 md:px-4 py-1.5 md:py-2 rounded-lg text-[9px] md:text-[10px] font-bold uppercase transition-all ${emailStyle === style ? 'bg-white text-blue-600 shadow-md' : 'text-gray-400'}`}>
@@ -918,11 +917,11 @@ export default function ChatPage() {
           </div>
           <form onSubmit={(e) => sendMessage(e)} className="flex gap-2 md:gap-3 w-full">
             <div className="relative flex-1 flex items-center">
-              <input 
-                value={input} 
-                onChange={(e) => setInput(e.target.value)} 
-                placeholder={isListening ? "Poslouchám tě..." : "Napiš úkol pro agenta..."} 
-                className={`w-full p-4 md:p-5 pl-4 md:pl-5 pr-20 md:pr-24 text-base md:text-lg rounded-xl md:rounded-2xl bg-white border-0 focus:ring-0 outline-none shadow-[0_8px_30px_rgb(0,0,0,0.04)] transition-all ${isListening ? 'ring-2 ring-red-400 bg-red-50/20' : ''}`} 
+            <input 
+              value={input} 
+              onChange={(e) => setInput(e.target.value)} 
+              placeholder={isListening ? "Poslouchám tě..." : "Napiš úkol pro agenta..."} 
+              className={`w-full p-4 md:p-5 pl-4 md:pl-5 pr-20 md:pr-24 text-base md:text-lg text-gray-900 placeholder-gray-400 rounded-xl md:rounded-2xl bg-white border-0 focus:ring-0 outline-none shadow-[0_8px_30px_rgb(0,0,0,0.04)] transition-all ${isListening ? 'ring-2 ring-red-400 bg-red-50/20' : ''}`} 
               />
               
               <div className="absolute right-2 md:right-4 flex items-center">
